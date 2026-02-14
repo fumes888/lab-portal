@@ -1,0 +1,56 @@
+<h1>Contacts</h1>
+
+<h2>My Contacts</h2>
+
+<% if @my_contacts.any? %>
+  <ul>
+    <% @my_contacts.each do |u| %>
+      <li style="display:flex; justify-content:space-between; align-items:center; gap:15px;">
+        <div>
+          <strong><%= u.email %></strong>
+        </div>
+
+        <div class="actions">
+          <%= button_to "Remove",
+                contact_path(u.id),
+                method: :delete,
+                class: "btn btn-secondary",
+                form: { data: { turbo_confirm: "Remove contact?" } } %>
+
+          <%= button_to "Message",
+                conversations_path(user_id: u.id),
+                method: :post,
+                class: "btn" %>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No contacts yet.</p>
+<% end %>
+
+<hr>
+
+<h2>All Users</h2>
+
+<ul>
+  <% @users.each do |u| %>
+    <li style="display:flex; justify-content:space-between; align-items:center; gap:15px;">
+      <div>
+        <strong><%= u.email %></strong>
+        <% if current_user.contact_users.exists?(u.id) %>
+          <small> — already a contact</small>
+        <% end %>
+      </div>
+
+      <div>
+        <% unless current_user.contact_users.exists?(u.id) %>
+          <%= button_to "Add",
+                contacts_path(contact_user_id: u.id),
+                method: :post,
+                class: "btn" %>
+        <% end %>
+      </div>
+    </li>
+  <% end %>
+</ul>

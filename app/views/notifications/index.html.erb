@@ -1,0 +1,32 @@
+<h1>Notifications</h1>
+
+<hr style="margin:20px 0;">
+
+<% if @notifications.any? %>
+  <ul>
+    <% @notifications.each do |n| %>
+      <li style="display:flex; justify-content:space-between; align-items:center; gap:15px;">
+
+        <div>
+          <%= n.message %>
+          <br>
+          <small>(<%= n.created_at.strftime("%d/%m %H:%M") %>)</small>
+        </div>
+
+        <div>
+          <% if n.read? %>
+            <span style="color:green; font-weight:500;">✓ Read</span>
+          <% else %>
+            <%= button_to "Mark as read",
+                  notification_path(n),
+                  method: :patch,
+                  class: "btn btn-secondary" %>
+          <% end %>
+        </div>
+
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No notifications.</p>
+<% end %>

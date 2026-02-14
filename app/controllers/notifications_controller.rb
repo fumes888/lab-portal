@@ -1,0 +1,13 @@
+class NotificationsController < ApplicationController
+  before_action :authenticate_user!
+
+  def index
+    @notifications = current_user.notifications.order(created_at: :desc)
+  end
+
+  def update
+    n = current_user.notifications.find(params[:id])
+    n.update!(read: true)
+    redirect_to notifications_path
+  end
+end
